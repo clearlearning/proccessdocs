@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module Evaluation Links and Survey Schedules – CLEAR Learning Process Guide</title>
+<link rel="icon" type="image/png" href="https://assets-002.noviams.com/novi-file-uploads/clear/structure/clearlogo.png">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --burgundy:#64092C; --burgundy-lt:#f5eaee; --gold:#DDA838; --gold-lt:#fdf6e3;
+  --blue:#084D78; --blue-lt:#e8f2f8; --charcoal:#484848; --surface:#f7f6f4;
+  --white:#fff; --border:#e0ddd8; --text:#2c2c2c; --muted:#6b6b6b; --radius:6px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Open Sans','Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.65;color:var(--text);background:var(--surface)}
+a{color:var(--blue);font-weight:600;text-decoration:none;border-bottom:1px solid transparent}
+a:hover{border-bottom-color:var(--blue)}
+
+/* Header */
+.doc-header{background:var(--burgundy);color:var(--white);padding:34px 24px 30px}
+.doc-header-inner{max-width:1120px;margin:0 auto}
+.eyebrow{font-size:10.5px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:8px}
+.doc-header h1{font-family:'Trebuchet MS',sans-serif;font-size:28px;line-height:1.25;margin:0}
+.rule{width:48px;height:3px;background:var(--gold);margin-top:16px}
+
+/* Layout */
+.layout{max-width:1120px;margin:0 auto;padding:32px 24px 64px}
+.layout.has-toc{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
+.toc{position:sticky;top:20px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:16px 14px;max-height:calc(100vh - 40px);overflow-y:auto}
+.toc-label{font-size:9.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li a{display:block;font-size:12.5px;font-weight:500;color:var(--charcoal);padding:5px 8px;border-left:3px solid transparent;border-bottom:none;line-height:1.35}
+.toc li a:hover{background:var(--burgundy-lt);color:var(--burgundy);border-left-color:var(--burgundy)}
+.doc-body{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:36px 44px 44px;min-width:0}
+
+/* Headings */
+.doc-body h2{font-family:'Trebuchet MS',sans-serif;font-size:21px;color:var(--burgundy);margin:36px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--burgundy-lt);scroll-margin-top:16px}
+.doc-body h2:first-child{margin-top:0}
+.doc-body h3{font-size:16.5px;color:var(--text);margin:26px 0 10px;scroll-margin-top:16px}
+.doc-body h4{font-size:14.5px;color:var(--burgundy);margin:20px 0 8px}
+.doc-body p{margin:0 0 12px}
+.doc-body ul,.doc-body ol{margin:0 0 14px;padding-left:22px}
+.doc-body li{margin-bottom:4px}
+code{font-family:Consolas,Menlo,monospace;font-size:.9em;background:var(--surface);border:1px solid var(--border);border-radius:3px;padding:1px 5px}
+blockquote{margin:12px 0;padding:10px 16px;border-left:3px solid var(--gold);background:var(--gold-lt);border-radius:0 var(--radius) var(--radius) 0}
+
+/* Tables */
+.table-wrap{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--border);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:none}
+thead th{background:var(--burgundy);color:var(--white);font-size:12px;letter-spacing:.6px;text-transform:uppercase;font-weight:700}
+tbody tr:nth-child(even) td{background:#fbfaf8}
+td p{margin:0 0 6px} td p:last-child{margin-bottom:0}
+table.steps td:first-child{width:56px;text-align:center;font-weight:700;color:var(--burgundy)}
+table.steps td:first-child strong{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:50%;background:var(--burgundy-lt);font-size:12.5px}
+table.steps thead th:first-child{text-align:center}
+
+/* Callouts */
+.callout{margin:14px 0 18px;padding:13px 18px;border-radius:var(--radius);border:1px solid var(--border);border-left-width:4px;font-size:14px}
+.callout p{margin:0 0 6px} .callout p:last-child{margin-bottom:0}
+.callout ul{margin:6px 0 0}
+.callout.note{background:var(--blue-lt);border-color:#b8d4e6;border-left-color:var(--blue)}
+.callout.tip{background:var(--gold-lt);border-color:#e8d090;border-left-color:var(--gold)}
+.callout.important{background:var(--burgundy-lt);border-color:#e3c4d0;border-left-color:var(--burgundy)}
+.callout.neutral{background:var(--surface);border-left-color:var(--charcoal)}
+
+/* Checklist */
+ul.checklist{list-style:none;padding-left:0}
+ul.checklist li{position:relative;padding-left:28px;margin-bottom:8px}
+ul.checklist li::before{content:"";position:absolute;left:0;top:4px;width:15px;height:15px;border:2px solid var(--burgundy);border-radius:3px;background:var(--white)}
+
+.doc-footer{text-align:center;font-size:11.5px;color:var(--muted);padding:0 24px 32px}
+
+@media (max-width:900px){
+  .layout.has-toc{display:block}
+  .toc{position:static;max-height:none;margin-bottom:20px}
+  .doc-body{padding:24px 20px 30px}
+  .doc-header h1{font-size:23px}
+}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .toc,.doc-footer{display:none}
+  .layout.has-toc{display:block}
+  .layout{padding:0}
+  .doc-body{border:none;padding:0}
+  .doc-header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .table-wrap,.callout{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="doc-header">
+  <div class="doc-header-inner">
+    <div class="eyebrow">CLEAR Learning &middot; Process Guide</div>
+    <h1>Module Evaluation Links and Survey Schedules</h1>
+    <div class="rule"></div>
+  </div>
+</header>
+<div class="layout has-toc">
+<nav class="toc" aria-label="Contents"><div class="toc-label">Contents</div><ol>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#at-a-glance">At a Glance: What Each Delivery Method Requires</a></li>
+<li><a href="#part-1">Part 1: Create the Survey Schedule</a></li>
+<li><a href="#part-2">Part 2: Asynchronous and Fully Virtual Instructor-Led Modules</a></li>
+<li><a href="#part-3">Part 3: Sharing Evaluations in Live Zoom Sessions</a></li>
+<li><a href="#part-4">Part 4: Sharing Evaluations in In-Person Sessions</a></li>
+<li><a href="#checklist">Cohort Checklist</a></li>
+</ol></nav>
+<main class="doc-body">
+<!-- ===== CONTENT START — edit below ===== -->
+
+<h2 id="overview">Overview</h2>
+<p>CLEAR Learning module evaluations are hosted in the CLEAR survey platform (<a href="https://surveys.clearhq.org" target="_blank" rel="noopener">surveys.clearhq.org</a>). Each evaluation uses a <strong>permanent link</strong>. Instead of generating a new link for every cohort, the survey platform applies the correct cohort information to each response based on a <strong>survey schedule</strong>.</p>
+<p>This means the evaluation links in TalentLMS, in slide decks, and on QR codes do not change from cohort to cohort. The only cohort-specific task is creating the survey schedule in the survey platform.</p>
+<div class="callout note"><p><strong>Note:</strong> This guide explains <em>when</em> a survey schedule is needed and how evaluation links are shared with learners. For step-by-step instructions on creating a schedule in the survey platform, refer to the Survey Platform user guide.</p></div>
+
+<h2 id="at-a-glance">At a Glance: What Each Delivery Method Requires</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Delivery Method</th><th>Where the Evaluation Link Lives</th><th>What You Need to Do</th></tr></thead>
+<tbody>
+<tr><td><strong>Asynchronous module</strong></td><td>Evaluation unit in TalentLMS</td><td>Create the survey schedule (Part 1). No changes in TalentLMS.</td></tr>
+<tr><td><strong>Fully virtual instructor-led module</strong></td><td>Evaluation unit in TalentLMS</td><td>Create the survey schedule (Part 1). No changes in TalentLMS.</td></tr>
+<tr><td><strong>Blended module</strong> (virtual instructor-led and asynchronous components)</td><td>Asynchronous evaluation: evaluation unit in TalentLMS<br>Instructor-led evaluation: shared live during the Zoom session</td><td>Create the survey schedule (Part 1). Share the instructor-led evaluation during the session using the QR code and the Zoom chat (Part 3).</td></tr>
+<tr><td><strong>In-person instructor-led module</strong></td><td>QR code on the module slides</td><td>Create the survey schedule (Part 1). Display the QR code during the session (Part 4).</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="part-1">Part 1: Create the Survey Schedule</h2>
+<p>Every cohort needs a survey schedule in the survey platform, regardless of delivery method. The schedule tells the platform which cohort's values (such as the cohort code and instructor) to apply to evaluation responses during that cohort's dates.</p>
+<div class="table-wrap"><table class="steps">
+<thead><tr><th>Step</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><strong>1</strong></td><td>Sign in to the survey platform at <a href="https://surveys.clearhq.org" target="_blank" rel="noopener">surveys.clearhq.org</a>.</td></tr>
+<tr><td><strong>2</strong></td><td>Create a survey schedule for the cohort, entering the variable values for that cohort. Use the <strong>TalentLMS cohort code</strong> as the cohort value (for example, <code>2026.03.01 NCIT B US Austin, TX Open</code>).</td></tr>
+<tr><td><strong>3</strong></td><td>Confirm that the schedule dates cover the full cohort, from the first module through the final evaluation.</td></tr>
+</tbody>
+</table></div>
+<div class="callout important"><p><strong>Important:</strong> Create the schedule <strong>before the cohort's first module opens</strong>. Responses submitted before the schedule takes effect will not be tagged with the correct cohort.</p></div>
+
+<h2 id="part-2">Part 2: Asynchronous and Fully Virtual Instructor-Led Modules</h2>
+<p>For asynchronous modules and fully virtual instructor-led modules, the evaluation link is already built into the module's evaluation unit in TalentLMS. Once the survey schedule is in place (Part 1), no further action is required.</p>
+<div class="callout important"><p><strong>Do not edit the evaluation links in TalentLMS.</strong> The links are permanent and should not be replaced for each cohort. If a link appears broken or incorrect, contact <a href="mailto:avance@clearhq.org?subject=Module%20Evaluation%20Link%20Issue">avance@clearhq.org</a>.</p></div>
+
+<h2 id="part-3">Part 3: Sharing Evaluations in Live Zoom Sessions</h2>
+<p>For blended modules, the asynchronous evaluation is already in TalentLMS. The <strong>instructor-led evaluation</strong> is shared with participants during the live Zoom session, using two methods at the same time:</p>
+<ul>
+<li><strong>QR code on screen</strong> – for participants who prefer to complete the evaluation on a phone.</li>
+<li><strong>Link in the Zoom chat</strong> – for participants who prefer to click through on their computer.</li>
+</ul>
+<p>The evaluation is shared <strong>before the session ends</strong> so that participants who need to leave early still receive it.</p>
+
+<h3>Before the Session</h3>
+<div class="table-wrap"><table class="steps">
+<thead><tr><th>Step</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><strong>1</strong></td><td>Confirm that the module's slide deck includes the evaluation slide with the QR code. Because the link is permanent, the QR code does not need to be replaced for each cohort.</td></tr>
+<tr><td><strong>2</strong></td><td>Copy the module's instructor-led evaluation link from the survey platform and keep it in your session notes so it is ready to paste into the chat.</td></tr>
+</tbody>
+</table></div>
+
+<h3>During the Session</h3>
+<div class="table-wrap"><table class="steps">
+<thead><tr><th>Step</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><strong>1</strong></td><td>Approximately <strong>10 minutes before the scheduled end</strong> of the session, display the evaluation slide with the QR code.</td></tr>
+<tr><td><strong>2</strong></td><td>At the same time, paste the evaluation link into the Zoom chat, addressed to <strong>Everyone</strong>.</td></tr>
+<tr><td><strong>3</strong></td><td><p>Invite participants to complete the evaluation. Suggested wording:</p>
+<blockquote><p>&ldquo;Before we close, please take a few minutes to complete the evaluation for this session. You can scan the QR code on screen or use the link in the chat. Your feedback helps us improve this program for future participants.&rdquo;</p></blockquote></td></tr>
+<tr><td><strong>4</strong></td><td>Allow several minutes for participants to complete the evaluation, and keep the QR code slide displayed during this time.</td></tr>
+<tr><td><strong>5</strong></td><td>Paste the link into the chat once more just before closing the session, so it is the most recent message in the chat for anyone who joined late.</td></tr>
+</tbody>
+</table></div>
+
+<div class="callout neutral"><p><strong>Why not use Zoom's post-meeting survey?</strong> Zoom can display a survey link after a meeting ends, but it is not used as the primary method for these reasons:</p>
+<ul>
+<li>Zoom presents the survey when the meeting ends and does not document whether participants who leave early receive it.</li>
+<li>It works only for meetings scheduled with an automatically generated meeting ID, not a Personal Meeting ID.</li>
+<li>Each meeting can have only one survey link, which does not work for sessions covering more than one module.</li>
+</ul>
+<p>Facilitators may add the evaluation link as a Zoom post-meeting survey as an optional backup, but the QR code and chat link must still be shared during the session.</p></div>
+
+<h2 id="part-4">Part 4: Sharing Evaluations in In-Person Sessions</h2>
+<p>In-person instructor-led modules use the QR code on the module's evaluation slide. As with Zoom sessions, the QR code is permanent and does not need to be replaced for each cohort.</p>
+<div class="table-wrap"><table class="steps">
+<thead><tr><th>Step</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><strong>1</strong></td><td>Before the session, confirm that the module's slide deck includes the evaluation slide with the QR code.</td></tr>
+<tr><td><strong>2</strong></td><td>Approximately <strong>10 minutes before the end</strong> of the module (or before a break, if the module ends at a break), display the evaluation slide.</td></tr>
+<tr><td><strong>3</strong></td><td>Invite participants to scan the QR code and complete the evaluation, and allow several minutes for them to do so before moving on.</td></tr>
+</tbody>
+</table></div>
+<div class="callout tip"><p><strong>Tip:</strong> Displaying the evaluation before the end of the module, rather than after closing remarks, results in more completed evaluations because participants are still seated and focused on the session.</p></div>
+
+<h2 id="checklist">Cohort Checklist</h2>
+<ul class="checklist">
+<li>Survey schedule created in the survey platform for the cohort, using the TalentLMS cohort code, before the first module opens</li>
+<li>Schedule dates cover the full cohort</li>
+<li>No changes made to evaluation links in TalentLMS</li>
+<li>Blended and in-person modules: evaluation slide with QR code confirmed in each slide deck</li>
+<li>Blended modules: instructor-led evaluation link saved in session notes for the Zoom chat</li>
+</ul>
+
+<!-- ===== CONTENT END ===== -->
+</main>
+</div>
+<footer class="doc-footer">CLEAR Learning &middot; Program Coordinator Process Guides</footer>
+</body>
+</html>
