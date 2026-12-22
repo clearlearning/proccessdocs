@@ -96,6 +96,7 @@ table.steps thead th:first-child{text-align:center}
 @media (max-width:700px){.figure-table{grid-template-columns:1fr}}
 .standalone-link{margin:-10px 0 18px;font-size:12.5px}
 
+table.steps td ul{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -107,326 +108,203 @@ table.steps thead th:first-child{text-align:center}
   </div>
 </header>
 <div class="layout has-toc">
-<nav class="toc" aria-label="Contents"><div class="toc-label">Contents</div><ol><li><a href="#purpose">Purpose</a></li><li><a href="#before-you-start">Before You Start</a></li><li><a href="#process-guide">Process Guide</a></li><li><a href="#understanding-the-purchaser-field">Understanding the Purchaser Field</a></li><li><a href="#understanding-membership-status-ticket-restrictions">Understanding Membership Status &amp; Ticket Restrictions</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#important-reminders">Important Reminders</a></li></ol></nav>
+<nav class="toc" aria-label="Contents"><div class="toc-label">Contents</div><ol><li><a href="#purpose">Purpose</a></li><li><a href="#before-you-start">Before You Start</a></li><li><a href="#part-1">Part 1: Prepare the List</a></li><li><a href="#part-2">Part 2: Import Everyone into the Holding Event</a></li><li><a href="#part-3">Part 3: Register Them for the Actual Event</a></li><li><a href="#part-4">Part 4: Verify the Registrations</a></li><li><a href="#part-5">Part 5: Clear the Holding Event</a></li><li><a href="#part-6">Part 6: Email the Invoices</a></li><li><a href="#annual-update">Annual Update: 00 Bulk Import Event</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#final-checklist">Final Checklist</a></li></ol></nav>
 <main class="doc-body">
 <!-- ===== CONTENT START — edit below ===== -->
 
 <div class="callout important"><p><strong>INTERNAL USE ONLY — CLEAR Staff</strong></p></div>
 <h2 id="purpose"><strong>Purpose</strong></h2>
-<p>This tool lets CLEAR staff register a whole group of people for a NOVI event at once, by uploading a spreadsheet of names and email addresses instead of entering each person individually in NOVI. Use it any time you need to register more than a handful of people for the same event — conference attendees, a workshop group, a committee, and so on.</p>
-<p>The tool will, for each person in your list:</p>
-<ul>
-<li><p>Check whether they already have a member record in NOVI, and link the registration to it if so.</p></li>
-<li><p>Optionally create a new record in NOVI for people who don’t already have one — either as a Non-Member, or as a full Member (standalone or inheriting membership from a parent company).</p></li>
-<li><p>Register them for the event under the correct ticket type, at that ticket’s real price.</p></li>
-<li><p>Show you a clear pass/fail result for every person, so nothing silently fails.</p></li>
-</ul>
-<div class="callout important"><p>
-<tr class="header">
-<th><p><strong>IMPORTANT</strong></p>
-<p>This tool writes directly to CLEAR’s live NOVI database. Registrations, new member records, and the resulting ticket charges are real and immediate. Always review the preview table carefully before clicking Import.</p></p></div>
-<h2 id="before-you-start"><strong>Before You Start</strong></h2>
-<p>Have these things ready before you open the tool:</p>
-<ul>
-<li><p>Your Worker Auth Token — in 1Password, search “Auth Token” and copy the password.</p></li>
-<li><p>The Event’s Unique ID (a GUID) from NOVI.</p></li>
-<li><p>The Ticket UniqueID (a GUID) for every ticket type on the event — e.g. Member Rate, Non-Member Rate.</p></li>
-<li><p>Your list of registrants, at minimum their email addresses. First Name, Last Name, Company, and Phone are strongly recommended — without them, matching and record creation are limited.</p></li>
-<li><p>If any registrants are joining as new members under a parent organization, the Parent Company’s NOVI GUID for each one.</p></li>
-</ul>
-<h2 id="process-guide"><strong>Process Guide</strong></h2>
-<h3 id="step-1-connection"><strong>Step 1: Connection</strong></h3>
-<p>This section connects the tool to CLEAR’s NOVI system. You shouldn’t need to change the Worker Base URL — it’s pre-filled.</p>
-<div class="table-wrap"><table class="data">
-<colgroup>
-<col style="width: 24%" />
-<col style="width: 75%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Field</strong></th>
-<th><strong>What To Enter</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Worker Base URL</td>
-<td>https://clear-lms-proxy.avance.workers.dev</td>
-</tr>
-<tr class="even">
-<td>Auth Token</td>
-<td>In 1Password, search “Auth Token,” copy the password, and paste it here. This token authorizes every action the tool takes for the rest of your session.</td>
-</tr>
-</tbody>
-</table></div>
-<h3 id="step-2-event-ticket-types"><strong>Step 2: Event &amp; Ticket Types</strong></h3>
-<p>This tells the tool which NOVI event to register people for, and which tickets are available — including their real prices and whether they’re restricted to members.</p>
-<p><strong>Finding the Event Unique ID</strong></p>
-<p>In NOVI:</p>
-<ol type="1">
-<li><p>Navigate to the Event</p></li>
-<li><p>Click the Settings tab header</p></li>
-<li><p>Scroll down to the bottom of the page to Event API Info section</p></li>
-<li><p>Copy the UniqueID value.</p></li>
-<li><p>Paste it into the Event Unique ID field.</p></li>
-</ol>
-<p><strong>Finding the Ticket Unique IDs</strong></p>
-<p>In the NOVI event, for each ticket to be used in the import:</p>
-<ol type="1">
-<li><p>Click the Tickets tab header</p></li>
-<li><p>Select the ticket</p></li>
-<li><p>Scroll to the bottom of the pop up and the Advanced section</p></li>
-<li><p>Copy the API UniqueID value.</p></li>
-<li><p>Paste it into the TicketUniqueID GUID field</p></li>
-</ol>
-<p>Click “+ Add Ticket Type” for each additional ticket the event offers (e.g. Member Rate, Non-Member Rate), and paste the matching GUID into each row. As soon as you enter a GUID, the tool fetches that ticket’s real price from NOVI and shows it under the row — confirm the price shown matches what you expect before moving on.</p>
-<div class="callout tip"><p>
-<tr class="header">
-<th><p><strong>TIP</strong></p>
-<p>The <strong>Label</strong> you type here must exactly match the <strong>TicketType</strong> column value in your <strong>CSV Template</strong> file, if you’re using that column. If it doesn’t match, or if you leave the CSV column blank, you’ll assign ticket types manually in Step 4 instead.</p></p></div>
-<p><strong>The "Member Only" Checkbox</strong></p>
-<p>Check this box on any ticket type that should only ever go to an actual member. Once checked, the tool will refuse to import anyone assigned that ticket unless they’re a confirmed member or inheriting member (see “Understanding Membership Status” below).</p>
-<h3 id="step-3-upload-registrant-list"><strong>Step 3: Upload Registrant List</strong></h3>
-<p>Click “Download CSV Template” to get a starter spreadsheet with the correct column headers, fill it in, save it, and upload it here. The only required column is Email — rows without one are skipped entirely, but without First Name, Last Name, Company, and Phone, matching and record creation are limited.</p>
-<p><strong>CSV Columns</strong></p>
-<div class="table-wrap"><table class="data">
-<colgroup>
-<col style="width: 22%" />
-<col style="width: 15%" />
-<col style="width: 61%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Column</strong></th>
-<th><strong>Required?</strong></th>
-<th><strong>Notes</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>FirstName</td>
-<td>No</td>
-<td>Required if you plan to create a new record for this person — NOVI won’t create a record without a name.</td>
-</tr>
-<tr class="even">
-<td>LastName</td>
-<td>No</td>
-<td>Same as above.</td>
-</tr>
-<tr class="odd">
-<td>Email</td>
-<td>Yes</td>
-<td>The only truly required column. Rows without an email are skipped entirely.</td>
-</tr>
-<tr class="even">
-<td>CompanyName</td>
-<td>No</td>
-<td>Shown on the attendee record if provided.</td>
-</tr>
-<tr class="odd">
-<td>Phone</td>
-<td>No</td>
-<td>Shown on the attendee record if provided.</td>
-</tr>
-<tr class="even">
-<td>TicketType</td>
-<td>No</td>
-<td>Must exactly match a Label you entered in Step 2. If blank or unmatched, assign it manually in the preview table.</td>
-</tr>
-<tr class="odd">
-<td>Purchaser</td>
-<td>No</td>
-<td>Pull the Unique ID for the purchasing user from NOVI (if other than the registrant.)</td>
-</tr>
-</tbody>
-</table></div>
-<p>Any missing information can also be typed in directly on the preview screen after upload — you don’t have to get the CSV perfect before uploading.</p>
-<h3 id="step-4-preview-assign-ticket-types"><strong>Step 4: Preview &amp; Assign Ticket Types</strong></h3>
-<p>This is the main working screen. Every row from your CSV appears here, and First Name, Last Name, Company, and Phone are all editable directly in the table — click into any cell to correct or fill in a value at any time.</p>
-<p><strong>Bulk-assign ticket type to selected rows:</strong> If you didn’t include the ticket type in the upload, you have the chance to do it here. Select any rows you wish to assign to a ticket, select the ticket from the drop down menu and click the Apply to Selected button next to that menu.</p>
-<p><strong>Bulk-assign purchaser to selected rows:</strong> just as with the section above, you can assign the purchaser to all selected rows here. Copy the GUID from the Purchaser’s record in NOVI and enter it here then click the second Apply to Selected button. This is an <strong>optional</strong> step. If the purchaser field is left blank, it will <strong>default</strong> to the <strong>registrant</strong>.</p>
-<p><strong>Matching to Existing Members</strong></p>
-<p>Click the <strong>Match to Existing Members</strong> button. The tool checks each row’s email against NOVI directly and reports back one of the following in the <strong>Member Match</strong> column:</p>
-<div class="table-wrap"><table class="data">
-<colgroup>
-<col style="width: 27%" />
-<col style="width: 72%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>What You’ll See</strong></th>
-<th><strong>What It Means</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Member: [Name]</td>
-<td>This person already has a NOVI record. Their registration will link to it automatically.</td>
-</tr>
-<tr class="even">
-<td>New Guest</td>
-<td>No matching record was found. You can leave them as a guest or select the <strong>create record</strong> checkbox to add them as a Non-Member or Member (see Step 4b).</td>
-</tr>
-<tr class="odd">
-<td>Lookup failed</td>
-<td>The check itself hit an error (not the same as “not found”). Click “retry” next to the badge rather than assuming they’re not a member.</td>
-</tr>
-</tbody>
-</table></div>
-<p>Matching runs in small batches with brief pauses between them to respect NOVI’s rate limit — for a large list, let it finish running before moving on.</p>
-<h3 id="step-4b-assign-membership-status-for-unmatched-rows"><strong>Step 4b: Assign Membership Status for Unmatched Rows</strong></h3>
-<p>This section only appears when at least one row came back “New Guest.” Use it when you want people who aren’t currently in NOVI to have a real record, rather than registering them as a one-off guest. Checking “create record” on a row expands a set of fields directly beneath that person.</p>
+<p>Use this process when CLEAR receives a list of people who need to be registered and invoiced for an event. It is most often used for closed programs, where everyone is from the same agency and needs the same ticket. It also works for lists with several agencies, sub-agencies, or ticket types.</p>
+<p>The importer places people in a <strong>holding event</strong> in Novi called <strong>00 Bulk Import Event</strong> (admin use only). Its tickets are free, so nothing is charged and no invoices are created there. You then register those people for the actual event from within Novi, which creates the invoices.</p>
+<div class="callout important"><p><strong>IMPORTANT</strong></p><p>The importer and the steps in this guide make changes in CLEAR’s live Novi database. Review your selections before each import, registration, and cancellation.</p></div>
+
+<h3 id="process-at-a-glance"><strong>Process at a Glance</strong></h3>
 <div class="table-wrap"><table class="steps">
-<colgroup>
-<col style="width: 9%" />
-<col style="width: 90%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Step</strong></th>
-<th><strong>What To Do</strong></th>
-</tr>
-</thead>
+<thead><tr><th>Part</th><th>What You Do</th><th>Where</th></tr></thead>
 <tbody>
-<tr class="odd">
-<td>1</td>
-<td>Make sure <strong>First Name</strong> and <strong>Last Name</strong> are filled in for anyone you plan to create a record for — NOVI requires a name.</td>
-</tr>
-<tr class="even">
-<td>2</td>
-<td>Click <strong>Select All Unmatched</strong> (or check individual rows’ “create record” boxes) to expand their membership fields.</td>
-</tr>
-<tr class="odd">
-<td>3</td>
-<td>For each expanded row, choose Membership Status: Non-Member (default) or Member.</td>
-</tr>
-<tr class="even">
-<td>4</td>
-<td><strong>If Member</strong>: choose either a Member Type (for a standalone member) or a Parent Company GUID (for someone inheriting membership from an organization) — <strong>never both</strong>. Click <strong>Load Member Types</strong> first if the dropdown is empty.</td>
-</tr>
-<tr class="odd">
-<td>5</td>
-<td>Click <strong>Create Selected Records</strong>.</td>
-</tr>
-<tr class="even">
-<td>6</td>
-<td>Confirm each row now shows “New Non-Member: [Name]” or “New Member: [Name]” before moving on to Import.</td>
-</tr>
-</tbody>
-</table></div>
-<div class="callout tip"><p>
-<tr class="header">
-<th><p><strong>TIP</strong></p>
-<p><strong>Member Type</strong> and <strong>Parent Company GUID</strong> are mutually exclusive. If this person is <strong>inheriting</strong> membership from a company, <strong>leave Member Type blank</strong> and <strong>fill in the Parent Company GUID</strong> instead — NOVI computes their membership from the parent link, not from a type on their own record.</p>
-<p>The <strong>Member Type</strong> dropdown only shows types valid for an individual; company-only types are hidden automatically.</p></p></div>
-<h3 id="step-5-import"><strong>Step 5: Import</strong></h3>
-<p>Once every row has a ticket type assigned (and you’ve reviewed the Member Match column), click “Import Selected Registrants.”</p>
+<tr><td><strong>1</strong></td><td><a href="#part-1">Prepare the list</a></td><td>Spreadsheet</td></tr>
+<tr><td><strong>2</strong></td><td><a href="#part-2">Import everyone into the holding event</a></td><td>Novi Bulk Registration Import tool</td></tr>
+<tr><td><strong>3</strong></td><td><a href="#part-3">Register them for the actual event</a></td><td>Novi: 00 Bulk Import Event</td></tr>
+<tr><td><strong>4</strong></td><td><a href="#part-4">Verify the registrations</a></td><td>Novi: actual event</td></tr>
+<tr><td><strong>5</strong></td><td><a href="#part-5">Clear the holding event</a></td><td>Novi: 00 Bulk Import Event</td></tr>
+<tr><td><strong>6</strong></td><td><a href="#part-6">Email the invoices</a></td><td>Novi: Accounting &gt; Transactions</td></tr>
+</tbody></table></div>
+
+<h2 id="before-you-start"><strong>Before You Start</strong></h2>
+<p>Have the following ready:</p>
 <ul>
-<li><p>A progress bar and status column show real-time pass/fail for each person as the import runs.</p></li>
-<li><p>If a Member Only ticket is assigned to someone who isn’t an eligible member, the import is blocked before anything is sent, with the affected names listed — fix their ticket or membership status and try again.</p></li>
-<li><p>Each registration is charged at the ticket’s real price (fetched in Step 2) and marked Unpaid, so it shows in NOVI as an open balance rather than a completed payment.</p></li>
-<li><p>If anyone fails, use <strong>Retry Failed Rows</strong> to try them again without re-running the whole batch.</p></li>
-<li><p><strong>Export Failed Rows to CSV</strong> downloads just the failures, with the error message included, so you can review or hand them off.</p></li>
+<li>The <strong>list of people</strong> to register, with each person’s name and email address.</li>
+<li>The <strong>name of the actual event</strong> and the ticket type each person needs.</li>
+<li>The <strong>invoicing preference</strong>: one invoice for the organization, or a separate invoice for each attendee. One invoice is typical for closed programs.</li>
+<li>The <strong>Auth Token</strong>. In 1Password, search for “Auth Token” and copy the password.</li>
+<li>The <strong>API Unique ID of each organization</strong> whose people will inherit membership. You need it only for people who do not have a Novi record yet. See <a href="#find-organization-id">Where to Find the Organization’s API Unique ID</a>.</li>
 </ul>
-<h2 id="understanding-the-purchaser-field"><strong>Understanding the Purchaser Field</strong></h2>
-<p>In NOVI, every registration has a Purchaser — the record considered to have registered/paid for the attendee — separate from the Attendee themselves.</p>
-<p>Leave the Purchaser field blank and the tool will automatically use the attendee’s own matched (or newly created) member record as the purchaser.</p>
-<p>Only fill it in when someone else, such as the parent member, should be the purchaser of record instead of the attendee. You can enter either:</p>
-<ul>
-<li><p>An email address — the tool looks it up in NOVI the same way it matches attendees.</p></li>
-<li><p><strong>A NOVI UniqueID (GUID) directly, if you already have it — this skips the lookup and applies instantly. (preferred)</strong></p></li>
-</ul>
-<p>If you have many people all purchased by the same person, use the “Bulk-assign purchaser to selected rows” field in Step 4 rather than typing it into every row — select the rows, enter the purchaser’s email or GUID once, and click <strong>Apply to Selected</strong>.</p>
-<h2 id="understanding-membership-status-ticket-restrictions"><strong>Understanding Membership Status &amp; Ticket Restrictions</strong></h2>
-<p>This section covers the difference between the two ways a new record can join NOVI, and how the tool decides who’s allowed to use a Member Only ticket.</p>
-<p><strong>Standalone Member vs. Inheriting Member</strong></p>
+<p>Also open the <strong>Attendees</strong> tab of the 00 Bulk Import Event and confirm that it has no active registrations. If people are still listed, find out whether another staff member is partway through this process before you continue.</p>
+
+<h2 id="part-1"><strong>Part 1: Prepare the List</strong></h2>
+<p>The importer accepts a CSV file. If your spreadsheet is not already in the required format, open the importer, click the <strong>Download CSV Template</strong> button in Step 3, and copy your list into it. Save the file as a CSV.</p>
 <div class="table-wrap"><table class="data">
-<colgroup>
-<col style="width: 27%" />
-<col style="width: 72%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Situation</strong></th>
-<th><strong>What To Do</strong></th>
-</tr>
-</thead>
+<colgroup><col style="width:20%"><col style="width:20%"><col style="width:60%"></colgroup>
+<thead><tr><th>Column</th><th>Required?</th><th>Notes</th></tr></thead>
 <tbody>
-<tr class="odd">
-<td>Standalone Member</td>
-<td>This person has their own individual membership. Select a Member Type from the dropdown and leave the Parent Company GUID blank.</td>
-</tr>
-<tr class="even">
-<td>Inheriting Member</td>
-<td>This person’s membership comes from a parent. Leave Member Type blank and enter the Parent Company’s GUID instead. NOVI computes their membership status from that link automatically.</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>Who Qualifies for a Member Only Ticket</strong></p>
-<p>When a ticket is flagged Member Only in Step 2, the tool checks each assigned row before allowing import:</p>
+<tr><td>FirstName</td><td>For new records</td><td>Novi cannot create a record without a first and last name.</td></tr>
+<tr><td>LastName</td><td>For new records</td><td>Same as above.</td></tr>
+<tr><td>Email</td><td>Yes</td><td>Used to find each person in Novi. Rows without an email are skipped.</td></tr>
+<tr><td>CompanyName</td><td>Recommended</td><td>Lets you select everyone from one organization at once in Step 4b. Use the same spelling for everyone in the same organization or sub-agency.</td></tr>
+<tr><td>Phone</td><td>No</td><td>Added to the registration and to any new record.</td></tr>
+<tr><td>TicketType</td><td>Recommended</td><td>Enter <strong>Member</strong> or <strong>Non-Member</strong>. If left blank, assign tickets in Step 4.</td></tr>
+</tbody></table></div>
+
+<h2 id="part-2"><strong>Part 2: Import Everyone into the Holding Event</strong></h2>
+<p>Open the <strong>Novi Bulk Registration Import</strong> tool. The step numbers below match the numbers on the tool’s screen.</p>
+
+<h3 id="step-1-connection"><strong>Step 1: Connection</strong></h3>
+<p>Complete the <strong>Worker Base URL</strong> field and the <strong>Auth Token</strong> field if they are not already filled in. The <strong>Worker Base URL</strong> field is normally pre-filled as <code>https://clear-lms-proxy.avance.workers.dev</code>.</p>
+
+<h3 id="step-2-holding-event"><strong>Step 2: Holding Event &amp; Tickets</strong></h3>
+<p>There is nothing to enter here. The tool is set to use the 00 Bulk Import Event and its two free tickets, Member and Non-Member.</p>
+
+<h3 id="step-3-upload"><strong>Step 3: Upload Registrant List</strong></h3>
+<p>In the <strong>CSV File</strong> field, click the <strong>Choose File</strong> button, then locate and open your spreadsheet. The people on your list appear in Step 4.</p>
+
+<h3 id="step-4-preview"><strong>Step 4: Preview &amp; Assign Ticket Types</strong></h3>
+<div class="table-wrap"><table class="steps">
+<thead><tr><th>Step</th><th>What To Do</th></tr></thead>
+<tbody>
+<tr><td><strong>1</strong></td><td>Review the list. You can correct names, companies, and phone numbers directly in the table. To correct an email address, fix it in the spreadsheet and upload the file again.</td></tr>
+<tr><td><strong>2</strong></td><td>Confirm that each person has the correct ticket in the <strong>Ticket Type</strong> column. To set several at once, select the checkboxes for only those people, choose the ticket from the <strong>Bulk-assign ticket type to selected rows</strong> drop-down menu, and click the <strong>Apply to Selected</strong> button beside it. When you finish, select everyone’s checkbox again. Only selected people are imported.</td></tr>
+<tr><td><strong>3</strong></td><td>Leave the <strong>Purchaser</strong> field blank. It defaults to the attendee.</td></tr>
+<tr><td><strong>4</strong></td><td>Click the <strong>Match to Existing Members</strong> button and wait for it to finish. If the <strong>Auth Token</strong> field was completed before you uploaded the file, matching starts automatically.</td></tr>
+<tr><td><strong>5</strong></td><td>Review the <strong>Member Match</strong> column using the table below.</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table class="data">
+<colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+<thead><tr><th>Member Match Column Shows</th><th>What It Means</th></tr></thead>
+<tbody>
+<tr><td>Member: [Name]</td><td>The person has a Novi record, and the registration will link to it. This label appears for anyone with a record, including non-members.</td></tr>
+<tr><td>New Guest</td><td>No record uses that email address. Create one in Step 4b.</td></tr>
+<tr><td>Lookup failed</td><td>The search had an error. Click the <strong>retry</strong> link beside the label.</td></tr>
+</tbody></table></div>
+<div class="callout tip"><p><strong>TIP</strong></p><p>Matching uses the email address only. If you recognize someone marked New Guest, search for the name in Novi before creating a record. The person may be listed under a different email address, and creating another record would make a duplicate.</p></div>
+
+<h3 id="step-4b-create-records"><strong>Step 4b: Create Records for People Not Found in Novi</strong></h3>
+<p>This section appears automatically when someone on your list has no Novi record, and it lists each of those people. If everyone matched, the section does not appear, and you can go to Step 5.</p>
+<div class="callout important"><p><strong>IMPORTANT</strong></p><p>Create a record for <strong>every</strong> person listed here. Anyone left as “Not assigned” is imported as a guest, and Novi will not register guests for the actual event when charging is turned on.</p></div>
+<div class="table-wrap"><table class="steps">
+<thead><tr><th>Step</th><th>What To Do</th></tr></thead>
+<tbody>
+<tr><td><strong>1</strong></td><td>Select the people who need the same type of record. To select everyone from one organization at once, choose the organization from the <strong>Check everyone from one company</strong> drop-down menu. To select people individually, use the checkboxes beside their names.</td></tr>
+<tr><td><strong>2</strong></td><td>Choose an option from the <strong>Record type</strong> drop-down menu:
 <ul>
-<li><p>A matched existing record qualifies only if NOVI reports their status as an active member or an inheriting member — simply having a NOVI record is not enough, since NOVI tracks Non-Members and Prospects in the same members table.</p></li>
-<li><p>A newly created record qualifies only if you set its Membership Status to Member (with a type or parent company) during Step 4b — a newly created Non-Member does not qualify.</p></li>
-<li><p>A row with no record at all (a plain guest) never qualifies.</p></li>
-</ul>
-<div class="callout tip"><p>
-<tr class="header">
-<th><p><strong>TIP</strong></p>
-<p>If someone with a legitimate membership is unexpectedly blocked from a Member Only ticket, their NOVI status may use a value the tool doesn’t yet recognize as eligible. Note their name and status and flag it — don’t work around the block by unchecking Member Only on the ticket, since that would remove the protection for everyone else on the list too.</p></p></div>
+<li><strong>Non-member:</strong> the person has no membership.</li>
+<li><strong>Member through an organization:</strong> the person inherits membership from an agency or sub-agency. Paste that organization’s ID into the <strong>Organization’s API Unique ID</strong> field. You enter it once, and it applies to everyone you selected.</li>
+<li><strong>Member with their own membership:</strong> the person holds an individual membership. Choose the type from the <strong>Member type</strong> drop-down menu.</li>
+</ul></td></tr>
+<tr><td><strong>3</strong></td><td>Click the <strong>Apply to Checked</strong> button. For an organization, confirm that the name shown is correct.</td></tr>
+<tr><td><strong>4</strong></td><td>Repeat for each remaining group. If the list includes several agencies or sub-agencies, apply each one separately with its own ID.</td></tr>
+<tr><td><strong>5</strong></td><td>Click the <strong>Create Records</strong> button. The button also shows the number of records it will create. Continue until no one is left in this section.</td></tr>
+</tbody></table></div>
+<div class="callout note" id="find-organization-id"><p><strong>WHERE TO FIND THE ORGANIZATION’S API UNIQUE ID</strong></p>
+<ol>
+<li>In Novi, go to the <strong>Members</strong> list.</li>
+<li>Locate the parent member (the organization) and open its record.</li>
+<li>Go to the <strong>Settings</strong> tab.</li>
+<li>Scroll to the bottom of the page and copy the <strong>API Unique ID</strong> value.</li>
+</ol></div>
+<div class="callout note"><p><strong>NOTE</strong></p><p>If the organization will receive one invoice for all of its people, each person must be an inheriting member under that organization’s record. People who already had a Novi record may not be linked to it. Check their records in Novi and correct the parent organization before you continue.</p></div>
+
+<h3 id="step-5-import"><strong>Step 5: Import</strong></h3>
+<ol>
+<li>Click the <strong>Import Selected Registrants</strong> button.</li>
+<li>Wait for the message confirming that the registrants were added to the holding event.</li>
+<li>If anyone has a <strong>Failed</strong> label in the <strong>Status</strong> column, hover over the label to read the reason, correct it, and click the <strong>Retry Failed Rows</strong> button.</li>
+</ol>
+
+<h2 id="part-3"><strong>Part 3: Register Them for the Actual Event</strong></h2>
+<p>In Novi, open the <strong>00 Bulk Import Event</strong> and go to the <strong>Attendees</strong> tab.</p>
+<div class="callout important"><p><strong>MORE THAN ONE TICKET TYPE?</strong></p><p>Novi registers people for one ticket type at a time. Complete all of the steps below for the member tickets first, then repeat them for the non-member tickets. Check your selection carefully each time.</p></div>
+<div class="table-wrap"><table class="steps">
+<thead><tr><th>Step</th><th>What To Do</th></tr></thead>
+<tbody>
+<tr><td><strong>1</strong></td><td>Select the attendees. If everyone has the same ticket type, select all. Otherwise, select only the people with the ticket type you are working on.</td></tr>
+<tr><td><strong>2</strong></td><td>Click the <strong>Batch Actions</strong> button, then select the <strong>New Event Registration</strong> menu option.</td></tr>
+<tr><td><strong>3</strong></td><td>Confirm that the number of records selected is correct.</td></tr>
+<tr><td><strong>4</strong></td><td>Select the actual event from the <strong>Event</strong> drop-down menu. You can type to filter the list.</td></tr>
+<tr><td><strong>5</strong></td><td>Select the ticket type from the <strong>Ticket</strong> drop-down menu. The list shows the tickets available on that event.</td></tr>
+<tr><td><strong>6</strong></td><td>Novi warns that guests (attendees not linked to a customer record) will not be registered when the <strong>Charge for Registration</strong> slider is on. Because you created a record for everyone in Step 4b, click the <strong>OK</strong> button.</td></tr>
+<tr><td><strong>7</strong></td><td>Verify the three <strong>Ticket Details</strong> sliders using the table below.</td></tr>
+<tr><td><strong>8</strong></td><td>Click the <strong>Create Registrations</strong> button and confirm. Review the summary for anyone skipped or failed.</td></tr>
+</tbody></table></div>
+<h3 id="ticket-details-sliders"><strong>Ticket Details Sliders</strong></h3>
+<div class="table-wrap"><table class="data">
+<colgroup><col style="width:32%"><col style="width:18%"><col style="width:50%"></colgroup>
+<thead><tr><th>Slider</th><th>Setting</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><strong>Send Confirmation Emails</strong> slider</td><td><strong>Always on</strong></td><td>Sends each attendee the event confirmation. This is not the invoice.</td></tr>
+<tr><td><strong>Charge for Registration</strong> slider</td><td><strong>Always on</strong></td><td>Creates the invoices. If it is off, no invoice exists to send.</td></tr>
+<tr><td><strong>One Invoice Per Billable Party</strong> slider</td><td><strong>Usually on</strong></td><td><strong>On:</strong> the organization receives one invoice for all of its people. <strong>Off:</strong> each attendee is invoiced separately. Turn it off only when the person who sent the list asks for individual invoices.</td></tr>
+</tbody></table></div>
+<div class="callout note"><p><strong>SEVERAL AGENCIES OR SUB-AGENCIES</strong></p><p>With the <strong>One Invoice Per Billable Party</strong> slider on, Novi creates one invoice for each billable party, not one for the whole list. Expect a separate invoice for each agency. Sub-agencies may also be invoiced separately, depending on how their records are set up in Novi. If they should share one invoice, confirm the billable party before you create the registrations.</p></div>
+
+<h2 id="part-4"><strong>Part 4: Verify the Registrations</strong></h2>
+<ol>
+<li>Leave the 00 Bulk Import Event open and open the actual event in a <strong>new browser tab</strong>.</li>
+<li>On the <strong>Attendees</strong> tab, confirm that everyone on your list is there, is active, and has the correct ticket type.</li>
+<li>If anyone is missing, resolve it before you go to Part 5. You need that person in the holding event to register them again.</li>
+</ol>
+
+<h2 id="part-5"><strong>Part 5: Clear the Holding Event</strong></h2>
+<p>This empties the holding event for the next import. The tickets are free, so canceling them has no financial effect.</p>
+<ol>
+<li>Return to the browser tab with the <strong>00 Bulk Import Event</strong>.</li>
+<li>Confirm the event name at the top of the page.</li>
+<li>On the <strong>Attendees</strong> tab, select all attendees.</li>
+<li>Click the <strong>Batch Actions</strong> button, then select the <strong>Cancel and Refund Selected</strong> menu option.</li>
+<li>Follow the prompts to finish.</li>
+</ol>
+<div class="callout important"><p><strong>IMPORTANT</strong></p><p>Make sure you are in the 00 Bulk Import Event and not the actual event. Canceling in the actual event would remove the registrations you just created.</p></div>
+
+<h2 id="part-6"><strong>Part 6: Email the Invoices</strong></h2>
+<p>Novi creates the invoices in Part 3 but does not send them. They must be emailed from the <strong>Transactions</strong> page.</p>
+<div class="table-wrap"><table class="steps">
+<thead><tr><th>Step</th><th>What To Do</th></tr></thead>
+<tbody>
+<tr><td><strong>1</strong></td><td>Go to the <strong>Accounting</strong> menu and select the <strong>Transactions</strong> submenu.</td></tr>
+<tr><td><strong>2</strong></td><td>Open the <strong>Filter</strong> options and set:
+<ul>
+<li><strong>Category</strong> field: Events</li>
+<li><strong>Transaction Date</strong> fields: from today to today. If you completed Part 3 on an earlier day, use that date.</li>
+<li><strong>Print/Sent Status</strong> drop-down menu: Not Sent</li>
+</ul></td></tr>
+<tr><td><strong>3</strong></td><td>Select the invoices for your event. Check each one, because the list may include an invoice or receipt from someone who registered for a different event the same day.</td></tr>
+<tr><td><strong>4</strong></td><td>Click the <strong>Batch Actions</strong> button, then select the <strong>Email Transactions</strong> menu option.</td></tr>
+</tbody></table></div>
+<p>The process is complete once the invoices have been emailed.</p>
+
+<h2 id="annual-update"><strong>Annual Update: 00 Bulk Import Event</strong></h2>
+<p>The holding event runs from January 1 to December 31 of the current year. At the beginning of each year, edit the event in Novi and change its dates to the new year. For example, change 2027 to 2028.</p>
+<div class="callout important"><p><strong>IMPORTANT</strong></p><p>Update the existing event. Do not create a new one or replace its tickets. The importer is set to this event’s ID and its two ticket IDs, and it will not work with a new event until those IDs are changed in the tool’s code.</p></div>
+
 <h2 id="troubleshooting"><strong>Troubleshooting</strong></h2>
 <div class="table-wrap"><table class="data">
-<colgroup>
-<col style="width: 33%" />
-<col style="width: 66%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>If You See…</strong></th>
-<th><strong>What To Do</strong></th>
-</tr>
-</thead>
+<colgroup><col style="width:36%"><col style="width:64%"></colgroup>
+<thead><tr><th>If You See…</th><th>What To Do</th></tr></thead>
 <tbody>
-<tr class="odd">
-<td>“Lookup failed” badge</td>
-<td>The membership check itself hit an error — it does not mean the person isn’t a member. Click “retry” on that row.</td>
-</tr>
-<tr class="even">
-<td>“Row(s) don’t have a ticket type assigned”</td>
-<td>Every selected row needs a ticket type before you can import. Use the bulk-assign dropdown, or set each row individually.</td>
-</tr>
-<tr class="odd">
-<td>“Missing a First or Last Name” when creating records</td>
-<td>NOVI requires a name to create a member record. Click into the First Name / Last Name cells for that row and fill them in, then try again.</td>
-</tr>
-<tr class="even">
-<td>“Member Type… don’t have a Member Type chosen”</td>
-<td>A row with no existing record is set to Member with no Parent Company GUID and no Member Type selected. Pick a type for a standalone member, or fill in the Parent Company GUID instead if they’re inheriting.</td>
-</tr>
-<tr class="odd">
-<td>Import blocked for a Member Only ticket</td>
-<td>One or more selected rows aren’t confirmed members. Either change their ticket type, or go back to Step 4b and correctly match or create them as a Member before retrying.</td>
-</tr>
-<tr class="even">
-<td>A row fails during import with an error message</td>
-<td>Hover the “Failed” badge to see NOVI’s exact error message. Common causes are a missing ticket type or an invalid email format. Fix the row and use “Retry Failed Rows.”</td>
-</tr>
-<tr class="odd">
-<td>Ticket price shows “price lookup failed”</td>
-<td>The tool couldn’t fetch that ticket’s price from NOVI. Double check the GUID is correct, then re-enter it to retry — import is blocked from using that ticket type until this resolves.</td>
-</tr>
-<tr class="even">
-<td>Import seems slow for a large list</td>
-<td>This is expected — the tool paces itself to respect NOVI’s rate limits so requests don’t get rejected. Let it finish rather than refreshing the page.</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="important-reminders"><strong>Important Reminders</strong></h2>
+<tr><td>“Lookup failed” in the importer</td><td>Click the <strong>retry</strong> link. If every row fails, copy the Auth Token from 1Password into the <strong>Auth Token</strong> field again and click the <strong>Match to Existing Members</strong> button.</td></tr>
+<tr><td>Rows “don’t have a ticket type assigned”</td><td>Assign a ticket to each selected person in the <strong>Ticket Type</strong> column in Step 4.</td></tr>
+<tr><td>Import blocked for a Member Only ticket</td><td>The people named are not current or inheriting members in Novi. Change them to the Non-Member ticket or correct their membership in Novi, then match again.</td></tr>
+<tr><td>The organization is “not a current member”</td><td>Confirm that you used the correct organization’s ID, then check its membership status in Novi. Its people do not qualify for the Member ticket until that is resolved.</td></tr>
+<tr><td>“Not created” in Step 4b</td><td>Read the reason beside the label, correct it, and click the <strong>Create Records</strong> button again. The tool checks for an existing record first to avoid a duplicate.</td></tr>
+<tr><td>Someone was not registered for the actual event</td><td>The person may have been imported as a guest or may already be registered with that ticket. For a guest, create or link the Novi record, then repeat Part 3 for that person.</td></tr>
+<tr><td>No invoices on the <strong>Transactions</strong> page</td><td>Check the filter dates first. If the invoices still do not appear, the <strong>Charge for Registration</strong> slider may have been off. Cancel those registrations in the actual event and repeat Part 3 with it on. If the holding event has already been cleared, import the people again first.</td></tr>
+<tr><td>Separate invoices instead of one</td><td>The <strong>One Invoice Per Billable Party</strong> slider was off, or the people are not all linked to the same organization in Novi. Correct this before you email the invoices.</td></tr>
+</tbody></table></div>
+
+<h2 id="final-checklist"><strong>Final Checklist</strong></h2>
 <ul>
-<li><p>This tool is for internal CLEAR staff use only.</p></li>
-<li><p>Registrations and any records created — Non-Member or Member — are written directly and immediately to NOVI. There is no draft or undo step.</p></li>
-<li><p>Each registration is charged at the ticket’s real price and marked Unpaid, showing as an open balance in NOVI — it does not mark anything as already paid.</p></li>
-<li><p>Member Only tickets are enforced automatically based on NOVI’s own membership status — don’t disable that check to work around a blocked row.</p></li>
-<li><p>When in doubt about whether to create a record for someone, or what Membership Status to give them, leave it unchecked and ask a supervisor — registering as a guest can be revisited later, but a created record is a permanent database change.</p></li>
+<li>Everyone on the list is active in the actual event with the correct ticket type.</li>
+<li>The 00 Bulk Import Event has no active registrations.</li>
+<li>All invoices for this event have been emailed.</li>
 </ul>
 
 <!-- ===== CONTENT END ===== -->
